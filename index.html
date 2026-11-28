@@ -40,8 +40,9 @@
   <aside class="hero-meta block sage" aria-label="Project details">
     <dl>
       <div><dt>Role</dt><dd>Senior Content Designer</dd></div>
+      <div><dt>Skills</dt><dd>Content modeling (OOUX), context engineering, evaluation design, multilingual UX</dd></div>
       <div><dt>Ownership</dt><dd>Proposed and built by me. I own the content model, the rules and the roadmap.</dd></div>
-      <div><dt>Collaboration</dt><dd>Gett’s AI Engineering leadership and native-language reviewers</dd></div>
+      <div><dt>Collaboration</dt><dd>An engineer who connected Helix to Gett’s systems, Gett’s AI Engineering leadership, and native-language reviewers</dd></div>
       <div><dt>Scope</dt><dd>Product copy for 13 Gett surfaces, in Hebrew, English and Russian</dd></div>
       <div><dt>Status</dt><dd>In use across Gett. Next: Arabic, and conversation design for Gett’s customer service agent.</dd></div>
       <div><dt>Evidence</dt><dd>Internal use. Diagrams and examples use generic labels.</dd></div>
@@ -63,11 +64,12 @@
     <li><a href="#model"><b>03</b>The model</a></li>
     <li><a href="#system"><b>04</b>The system</a></li>
     <li><a href="#flow"><b>05</b>How a request moves</a></li>
-    <li><a href="#languages"><b>06</b>Hebrew</a></li>
-    <li><a href="#russian"><b>07</b>Russian</a></li>
-    <li><a href="#quality"><b>08</b>Quality</a></li>
-    <li><a href="#changed"><b>09</b>What changed</a></li>
-    <li><a href="#next"><b>10</b>Next and learned</a></li>
+    <li><a href="#reading"><b>06</b>How a model reads</a></li>
+    <li><a href="#languages"><b>07</b>Hebrew</a></li>
+    <li><a href="#russian"><b>08</b>Russian</a></li>
+    <li><a href="#quality"><b>09</b>Quality</a></li>
+    <li><a href="#changed"><b>10</b>What changed</a></li>
+    <li><a href="#next"><b>11</b>Next and learned</a></li>
   </ol>
 </nav>
 
@@ -125,9 +127,9 @@
   <div class="block white text">
     <span class="num">02</span>
     <h2>My role</h2>
-    <p>I proposed Helix and built it on my own. I own the content model, the rules, the evaluation suite and the roadmap.</p>
-    <p>I worked with Gett’s AI Engineering leadership to get Helix into the company’s AI tooling, and native-language reviewers spot-check the Russian.</p>
-    <p class="todo"><b>To confirm:</b> what exactly did AI Engineering leadership contribute? For example, approval, distribution through the AI plugin, or integration with the PRD builder.</p>
+    <p>I proposed Helix and built the skill on my own: CLAUDE.md, SKILL.md, every reference file and the evaluation suite. I own the content model, the rules and the roadmap.</p>
+    <p>An engineer connected Helix to Gett’s systems, and native-language reviewers spot-check the Russian.</p>
+    <p class="todo"><b>To confirm:</b> what did AI Engineering leadership contribute? For example, approval, or distribution through the AI plugin. Also: should the engineer be named?</p>
     <p>One detail shaped much of the design: I don’t speak Russian. Part of the job was finding a way to govern a language I can’t write.</p>
   </div>
 </section>
@@ -238,22 +240,74 @@
     <span class="num">05</span>
     <h2>How a request moves through Helix</h2>
     <p>From the outside, Helix returns one answer. Inside, every request follows the same path, which is what makes the output predictable enough to trust.</p>
-    <p class="todo"><b>To confirm:</b> these five steps are my reading of your slides. Correct anything that doesn’t match how Helix actually runs.</p>
+    <p class="todo"><b>To confirm:</b> steps 01, 04 and 05 are my reading of your slides. Correct anything that doesn’t match how Helix actually runs.</p>
   </div>
   <p class="caption block cream"><b>Simplified system view.</b> Internal names are removed.</p>
   <ol class="flow">
     <li class="block orange"><b>01</b><h3>Request</h3><p>A PRD, a new screen or a translation task arrives from a connected tool</p></li>
-    <li class="block sage"><b>02</b><h3>Route</h3><p>The router loads only the references the task needs</p></li>
+    <li class="block sage"><b>02</b><h3>Route</h3><p>CLAUDE.md is already in the window. A matching request loads SKILL.md, and its load table pulls only the references the task needs</p></li>
     <li class="block navy"><b>03</b><h3>Model</h3><p>The string is placed in the model: surface, persona, component, moment</p></li>
     <li class="block peach"><b>04</b><h3>Write</h3><p>Hebrew, English and Russian drafted together under one key</p></li>
     <li class="block white"><b>05</b><h3>Check</h3><p>Parity, length and right-to-left checks before handoff to the localization tool</p></li>
   </ol>
 </section>
 
-<!-- 06 HEBREW -->
+<!-- 06 HOW A MODEL READS -->
+<section id="reading" class="frame split">
+  <div class="block white text">
+    <span class="num">06</span>
+    <h2>Designing for how a model reads</h2>
+    <p class="sub">Most of Helix’s design follows from one fact: a model doesn’t know Gett’s rules. It reads them fresh on every request.</p>
+    <p>Only what is open in the context window can shape the copy. Helix runs in Claude Code with two layers I wrote. CLAUDE.md loads at the start of every session, so its instructions are always present. SKILL.md waits behind a one-line description and loads only when a request matches it. Its load table then fetches the reference files the task needs. Anything left unopened has no influence.</p>
+    <p class="todo"><b>To confirm:</b> which rules live in CLAUDE.md (always on) and which in SKILL.md (on demand)? One line is enough.</p>
+    <p>Inside the window, influence shifts with every word. While Helix writes a line for a rider, the persona file and the request pull hardest. When the next piece is a date or a comma, the mechanics rules take over. Three consequences shaped the design:</p>
+    <ul>
+      <li><b>Helix has to show up.</b> A skill only helps if it triggers, so 12 of the checks test whether Helix loads when it should and stays quiet when it shouldn’t.</li>
+      <li><b>Rules are strong suggestions, not locks.</b> “No exclamation marks on errors” usually holds because the model attends to it closely, but nothing blocks it mechanically. That’s why evals gate every release and uncertain strings carry a needs-review flag addressed to me.</li>
+      <li><b>Gaps become guesses.</b> When a persona file is thin, the model fills the gap with generic patterns from its training. That’s where off-brand copy creeps in, so when output fails, I fix the source material.</li>
+    </ul>
+    <p class="outcome">Helix is only as reliable as what it puts in the window and what it checks afterward.</p>
+  </div>
+  <div class="block navy visual">
+    <p class="vlabel light">What shapes the next word. Line weight shows how much each part pulls. The weights are illustrative, not measured.</p>
+    <svg class="attn" viewBox="-8 0 536 480" role="img" aria-labelledby="attn-t attn-d">
+      <title id="attn-t">How the context window shapes each word</title>
+      <desc id="attn-d">Six parts of the context window, CLAUDE.md, SKILL.md, voice and tone, personas, the request and the draft so far, feed into the next word. The persona and the request have the heaviest lines.</desc>
+      <rect x="150" y="10" width="220" height="76" fill="#fa5f1a"/>
+      <text x="260" y="44" text-anchor="middle" class="t-strong">Next word</text>
+      <text x="260" y="70" text-anchor="middle" class="t-small">One piece at a time</text>
+      <text x="272" y="114" class="t-light">↻ joins the draft, repeats</text>
+      <g fill="none" stroke="#fa5f1a">
+        <path d="M260 86 L260 300" stroke-width="5"/>
+        <path d="M260 300 L43 380" stroke-width="3" stroke-opacity="0.55"/>
+        <path d="M260 300 L129 380" stroke-width="2" stroke-opacity="0.45"/>
+        <path d="M260 300 L215 380" stroke-width="2.5" stroke-opacity="0.55"/>
+        <path d="M260 300 L301 380" stroke-width="8" stroke-opacity="1"/>
+        <path d="M260 300 L387 380" stroke-width="9" stroke-opacity="1"/>
+        <path d="M260 300 L473 380" stroke-width="4" stroke-opacity="0.75"/>
+      </g>
+      <g class="layers">
+        <rect x="20" y="136" width="480" height="32"/><text x="34" y="158">Model layers</text>
+        <rect x="20" y="180" width="480" height="32"/>
+        <rect x="20" y="224" width="480" height="32"/>
+      </g>
+      <g class="tiles">
+        <rect x="2" y="380" width="82" height="64"/><text x="43" y="406" text-anchor="middle">CLAUDE.md</text><text x="43" y="428" text-anchor="middle" class="t-tag">always on</text>
+        <rect x="88" y="380" width="82" height="64"/><text x="129" y="406" text-anchor="middle">SKILL.md</text><text x="129" y="428" text-anchor="middle" class="t-tag">on match</text>
+        <rect x="174" y="380" width="82" height="64"/><text x="215" y="406" text-anchor="middle">Voice, tone</text><text x="215" y="428" text-anchor="middle" class="t-tag">on demand</text>
+        <rect x="260" y="380" width="82" height="64"/><text x="301" y="406" text-anchor="middle">Personas</text><text x="301" y="428" text-anchor="middle" class="t-tag">on demand</text>
+        <rect x="346" y="380" width="82" height="64"/><text x="387" y="406" text-anchor="middle">Request</text><text x="387" y="428" text-anchor="middle" class="t-tag">every time</text>
+        <rect x="432" y="380" width="82" height="64"/><text x="473" y="406" text-anchor="middle">Draft so far</text><text x="473" y="428" text-anchor="middle" class="t-tag">grows</text>
+      </g>
+      <text x="260" y="472" text-anchor="middle" class="t-light">Context window: rules, persona, request and draft, all as text</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 07 HEBREW -->
 <section id="languages" class="frame split">
   <div class="block cream text">
-    <span class="num">06</span>
+    <span class="num">07</span>
     <h2>Three languages written, not one translated</h2>
     <p>Helix treats Hebrew and Russian as writing tasks in their own right, not as a step after the English. Each language gets rules for its own grammar, register and layout:</p>
     <ul>
@@ -290,7 +344,7 @@
     <div class="todo dark-todo"><b>To add:</b> a diagram of the compression matrix itself, once I know its dimensions.</div>
   </div>
   <div class="block white text">
-    <span class="num">07</span>
+    <span class="num">08</span>
     <h2>Governing a language I don’t speak</h2>
     <p>Russian runs longer than English, and Gett’s surfaces don’t stretch. A literal Russian string breaks the layout, and a hand-shortened one depends on whoever happens to shorten it.</p>
     <p>I designed a compression matrix that every Russian string passes through. I built it without speaking Russian.</p>
@@ -309,7 +363,7 @@
 <!-- 08 QUALITY -->
 <section id="quality" class="frame split">
   <div class="block sage text">
-    <span class="num">08</span>
+    <span class="num">09</span>
     <h2>Tested like code, not judged by taste</h2>
     <p>If a rule can’t fail a test, it’s an opinion. Every Helix rule is written so an evaluation can pass or fail it. The suite includes:</p>
     <ul>
@@ -333,7 +387,7 @@
 <section id="changed" class="frame">
   <div class="split inner">
     <div class="block white text">
-      <span class="num">09</span>
+      <span class="num">10</span>
       <h2>What changed</h2>
       <p>Helix now drafts every flow in Hebrew, English and Russian. My role moved from writing strings to governing the system that writes them. I review eval results, and native Russian speakers spot-check.</p>
       <p>Strings rarely need edits, and in review, Helix’s version is often the one I keep. The standard that used to live in my head is now explicit, versioned and testable.</p>
@@ -367,7 +421,7 @@
 <!-- 10 NEXT -->
 <section id="next" class="frame split">
   <div class="block orange text">
-    <span class="num dark">10</span>
+    <span class="num dark">11</span>
     <h2>What’s next</h2>
     <p><b>Arabic.</b> Helix’s fourth language, with rules of its own.</p>
     <p><b>Conversation design</b> for Gett’s customer service agent. The same model, rules and evals, applied to a dialogue instead of a screen.</p>

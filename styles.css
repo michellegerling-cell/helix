@@ -200,3 +200,20 @@ h2{font:800 clamp(30px,3.4vw,48px)/1.06 var(--display);letter-spacing:-.01em;mar
   .flow{grid-template-columns:1fr}
   .index ol{grid-template-columns:1fr 1fr}
 }
+
+/* attention diagram */
+.attn{width:100%;height:auto;display:block}
+.attn text{font-family:var(--body);font-size:15px;fill:#131a22}
+.attn .t-strong{font:800 24px var(--display);fill:#131a22}
+.attn .t-small{font-size:15px;fill:#131a22}
+.attn .t-light{fill:#c9ced6;font-size:15px}
+.attn .layers rect{fill:#2a3b4f;stroke:#4a5d74}
+.attn .layers text{fill:#c9ced6}
+.attn .tiles rect{fill:#f6f1e7;stroke:#131a22;stroke-width:2}
+.attn .tiles text{font-weight:700;font-size:13px}
+.attn .tiles .t-tag{font-weight:500;font-size:13px;fill:#4a5360}
+.index ol{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:1000px){.index ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.index ol{grid-template-columns:1fr 1fr}}
+
+@media (max-width:820px){#reading .visual{padding-left:12px;padding-right:12px}}

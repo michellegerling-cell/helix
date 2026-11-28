@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helix: the AI content system behind Gett's product copy | Michelle Gerling</title>
+<meta name="description" content="Case study: how Michelle Gerling designed and built Helix, the AI content system that writes Gett's product copy in Hebrew, English and Russian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-name">Michelle Gerling</span>
+    <span class="brand-sub">Content design · AI systems · Multilingual UX</span>
+  </div>
+  <nav aria-label="Case study sections" class="top-nav">
+    <a href="#problem">Problem</a>
+    <a href="#system">System</a>
+    <a href="#languages">Languages</a>
+    <a href="#quality">Quality</a>
+    <a href="#changed">Outcome</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero frame">
+  <div class="hero-main block orange">
+    <span class="tag">Case study</span>
+    <h1>I built Helix, the AI content system behind Gett’s product copy.</h1>
+    <p class="lede">Helix ships company-wide in Gett’s AI tooling. It generates localization keys from the PRD builder and powers the new translation agent, writing every string it touches in Hebrew, English and Russian.</p>
+    <p class="lede-strong">Teams across Gett were drafting product copy with AI in three languages, with no string repository and no shared rules. The standard lived in one place: my head. I proposed a single content system, built it on my own, and still own it.</p>
+  </div>
+  <aside class="hero-meta block sage" aria-label="Project details">
+    <dl>
+      <div><dt>Role</dt><dd>Senior Content Designer</dd></div>
+      <div><dt>Ownership</dt><dd>Proposed and built by me. I own the content model, the rules and the roadmap.</dd></div>
+      <div><dt>Collaboration</dt><dd>Gett’s AI Engineering leadership and native-language reviewers</dd></div>
+      <div><dt>Scope</dt><dd>Product copy for 13 Gett surfaces, in Hebrew, English and Russian</dd></div>
+      <div><dt>Status</dt><dd>In use across Gett. Next: Arabic, and conversation design for Gett’s customer service agent.</dd></div>
+      <div><dt>Evidence</dt><dd>Internal use. Diagrams and examples use generic labels.</dd></div>
+    </dl>
+    <p class="fine">This is internal Gett work. I left out names, internal tools and anything that isn’t public.</p>
+  </aside>
+</section>
+
+<section class="stats frame" aria-label="Key facts">
+  <div class="stat block navy"><strong>Company-wide</strong><span>In use across all of Gett</span></div>
+  <div class="stat block orange"><strong>Trilingual</strong><span>Hebrew, English and Russian in every string</span></div>
+  <div class="stat block white"><strong>Tested</strong><span>66 eval cases re-run on every change</span></div>
+</section>
+
+<nav class="index frame" aria-label="Contents">
+  <ol>
+    <li><a href="#problem"><b>01</b>The problem</a></li>
+    <li><a href="#role"><b>02</b>My role</a></li>
+    <li><a href="#model"><b>03</b>The model</a></li>
+    <li><a href="#system"><b>04</b>The system</a></li>
+    <li><a href="#flow"><b>05</b>How a request moves</a></li>
+    <li><a href="#languages"><b>06</b>Hebrew</a></li>
+    <li><a href="#russian"><b>07</b>Russian</a></li>
+    <li><a href="#quality"><b>08</b>Quality</a></li>
+    <li><a href="#changed"><b>09</b>What changed</a></li>
+    <li><a href="#next"><b>10</b>Next and learned</a></li>
+  </ol>
+</nav>
+
+<!-- 01 PROBLEM -->
+<section id="problem" class="frame split">
+  <div class="block cream text">
+    <span class="num">01</span>
+    <h2>Everyone was writing copy with AI, and none of it sounded like Gett.</h2>
+    <p class="sub">And all of it came to me for review.</p>
+    <p>Gett is a ride-hailing and business mobility company in Israel. Every flow ships in Hebrew, English and Russian. That is a base requirement, not a translation pass at the end.</p>
+    <p>Before I joined, a localizer handled the Hebrew after the English was done. Once I arrived, I wrote every flow myself and a native speaker wrote the Russian. The voice held, but only because everything passed through one person. Terminology, register and audience were decisions I made, not rules anyone else could consult.</p>
+    <p>There was no string repository either. Copy lived in design files, tickets and code. When PMs, designers and engineers began prompting AI for copy, every prompt produced its own voice, and every draft came back to me.</p>
+    <p class="outcome">The gap wasn’t the model. Gett’s standard had never been written down in a form a model could follow.</p>
+  </div>
+  <div class="block peach visual">
+    <p class="vlabel">Four constraints, all at once</p>
+    <div class="cards2">
+      <article class="pcard">
+        <h3>Three languages in every flow</h3>
+        <p>Hebrew is right-to-left and gendered. Russian runs 15–30% longer than English.</p>
+        <p class="chip">One string is always three strings.</p>
+        <p class="todo"><b>To confirm:</b> is 15–30% measured on Gett strings, or an industry rule of thumb?</p>
+      </article>
+      <article class="pcard">
+        <h3>No single source</h3>
+        <p>No repository meant no approved version for a person, or a model, to learn from.</p>
+        <p class="chip">“Which version is the approved one?”</p>
+      </article>
+      <article class="pcard">
+        <h3>Machine Hebrew</h3>
+        <p>Generic AI addresses every Hebrew reader as a man, in the imperative.</p>
+        <p class="chip"><span lang="he" dir="rtl">עקוב בזמן אמת</span>: “Track (masc.) in real time”</p>
+      </article>
+      <article class="pcard">
+        <h3>Rules lived in one head</h3>
+        <p>Voice, terms and register for each audience existed only as my judgment.</p>
+        <p class="chip">“It just doesn’t sound like Gett.”</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 02 ROLE -->
+<section id="role" class="frame split reverse">
+  <div class="block navy visual role-visual">
+    <p class="vlabel light">What I owned</p>
+    <ul class="owned">
+      <li><b>Proposal</b><span>Identified the gap and made the case for one system</span></li>
+      <li><b>Content model</b><span>Objects, attributes and relationships behind every string</span></li>
+      <li><b>Rules</b><span>Voice, register and language rules for three languages</span></li>
+      <li><b>Evals</b><span>The test suite and the release guardrails</span></li>
+      <li><b>Roadmap</b><span>Arabic, then conversation design</span></li>
+    </ul>
+  </div>
+  <div class="block white text">
+    <span class="num">02</span>
+    <h2>My role</h2>
+    <p>I proposed Helix and built it on my own. I own the content model, the rules, the evaluation suite and the roadmap.</p>
+    <p>I worked with Gett’s AI Engineering leadership to get Helix into the company’s AI tooling, and native-language reviewers spot-check the Russian.</p>
+    <p class="todo"><b>To confirm:</b> what exactly did AI Engineering leadership contribute? For example, approval, distribution through the AI plugin, or integration with the PRD builder.</p>
+    <p>One detail shaped much of the design: I don’t speak Russian. Part of the job was finding a way to govern a language I can’t write.</p>
+  </div>
+</section>
+
+<!-- 03 MODEL -->
+<section id="model" class="frame split">
+  <div class="block white text">
+    <span class="num">03</span>
+    <h2>A living model of Gett</h2>
+    <p class="sub">Using OOUX to define what Gett’s copy is about before writing a single rule.</p>
+    <p>Object-oriented UX starts from the things people deal with, not from screens. A ride, an order, a driver: each is an object with its own relationships, actions and attributes. Copy written without that model drifts, because the same thing ends up with a different name on every screen.</p>
+    <p>So the model came first. Helix doesn’t store a list of approved sentences. It stores the model, and every string it writes is an instance of it. I defined:</p>
+    <ul>
+      <li>The product objects: ride, order, trip, driver, business account</li>
+      <li>The system objects: surface, persona, component, string</li>
+      <li>Their relationships: one key per string, three language variants per key</li>
+      <li>One verb per action, the same on every surface</li>
+      <li>The attributes every string carries: register, moment, length, gender handling</li>
+    </ul>
+    <p class="outcome">A new feature’s terms are defined once, with fixed Hebrew and Russian forms, instead of drifting from team to team.</p>
+  </div>
+  <div class="block cream visual">
+    <p class="vlabel">Every string is an object. Helix knows the surface, the reader and the moment before it writes a word.</p>
+    <div class="objcard">
+      <p class="eyebrow">Object · String</p>
+      <h3>Payment failed status</h3>
+      <dl>
+        <div><dt>Key</dt><dd>RIDER_PAYMENT_FAILED <em>example</em></dd></div>
+        <div><dt>Surface</dt><dd>Rider app · register: warm, direct</dd></div>
+        <div><dt>Persona</dt><dd>Consumer rider</dd></div>
+        <div><dt>Component</dt><dd>Status line</dd></div>
+        <div><dt>Moment</dt><dd>Friction · tone: calm, clear next step</dd></div>
+        <div><dt>Related object</dt><dd>Payment method · can be changed</dd></div>
+        <div><dt>Variants</dt><dd>EN · HE · RU</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 04 SYSTEM -->
+<section id="system" class="frame">
+  <div class="split inner">
+    <div class="block orange text">
+      <span class="num dark">04</span>
+      <h2>One governed system, not one more prompt</h2>
+      <p>The obvious fix was a better prompt. A prompt helps one person once. I wanted Gett’s content knowledge in a single governed system that any team, or any tool, could draw on.</p>
+      <p>That meant designing:</p>
+      <ul>
+        <li>A knowledge base with one file per topic</li>
+        <li>A router that tells the model which files to load for which task</li>
+        <li>When Helix declines to draft and hands off to a person</li>
+        <li>How changes are reviewed, versioned and released</li>
+        <li>How strings get their localization keys</li>
+        <li>Which internal tools to connect to rather than rebuild</li>
+        <li>Which automated checks protect quality</li>
+      </ul>
+      <p class="outcome">PMs, designers and engineers now write from the same source, and Gett’s content has one home.</p>
+    </div>
+    <div class="block navy visual">
+      <div class="filemap">
+        <h3>Helix, as shipped</h3>
+        <p class="fm-sub">Delivered to every team through the company’s AI plugin</p>
+        <p class="fm-h">Router</p>
+        <ul><li>SKILL.md · rules, 13 surfaces, workflows, load table</li></ul>
+        <p class="fm-h">References, loaded on demand</p>
+        <ul>
+          <li>voice-and-tone.md</li>
+          <li>author-voice.md</li>
+          <li>bilingual-goliath-principles.md</li>
+          <li>security-voice-rules.md</li>
+          <li>personas.md</li>
+          <li>content-testing-qa.md</li>
+          <li>prompt-library.md</li>
+          <li class="hl">russian-compression-patterns.md</li>
+          <li class="hl">internal-tooling.md</li>
+        </ul>
+        <p class="fm-h">Quality</p>
+        <ul><li class="hl">evals/ · 66 test cases, 12 trigger checks</li></ul>
+      </div>
+    </div>
+  </div>
+  <p class="caption block cream"><b>From private prompts to one source.</b> The same rules, terms and checks apply wherever copy is written.</p>
+  <div class="ba">
+    <div class="block peach">
+      <p class="ba-tag">Before</p>
+      <h3>Every team prompts on its own</h3>
+      <ul>
+        <li>A different voice per prompt</li>
+        <li>No approved version to learn from</li>
+        <li>Every draft reviewed by one person</li>
+      </ul>
+    </div>
+    <div class="block sage">
+      <p class="ba-tag">After</p>
+      <h3>One governed content system</h3>
+      <ul>
+        <li>Shared model, rules and terms</li>
+        <li>Keys and three languages generated together</li>
+        <li>Quality checked by evals, not by memory</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 05 FLOW -->
+<section id="flow" class="frame">
+  <div class="block white text wide">
+    <span class="num">05</span>
+    <h2>How a request moves through Helix</h2>
+    <p>From the outside, Helix returns one answer. Inside, every request follows the same path, which is what makes the output predictable enough to trust.</p>
+    <p class="todo"><b>To confirm:</b> these five steps are my reading of your slides. Correct anything that doesn’t match how Helix actually runs.</p>
+  </div>
+  <p class="caption block cream"><b>Simplified system view.</b> Internal names are removed.</p>
+  <ol class="flow">
+    <li class="block orange"><b>01</b><h3>Request</h3><p>A PRD, a new screen or a translation task arrives from a connected tool</p></li>
+    <li class="block sage"><b>02</b><h3>Route</h3><p>The router loads only the references the task needs</p></li>
+    <li class="block navy"><b>03</b><h3>Model</h3><p>The string is placed in the model: surface, persona, component, moment</p></li>
+    <li class="block peach"><b>04</b><h3>Write</h3><p>Hebrew, English and Russian drafted together under one key</p></li>
+    <li class="block white"><b>05</b><h3>Check</h3><p>Parity, length and right-to-left checks before handoff to the localization tool</p></li>
+  </ol>
+</section>
+
+<!-- 06 HEBREW -->
+<section id="languages" class="frame split">
+  <div class="block cream text">
+    <span class="num">06</span>
+    <h2>Three languages written, not one translated</h2>
+    <p>Helix treats Hebrew and Russian as writing tasks in their own right, not as a step after the English. Each language gets rules for its own grammar, register and layout:</p>
+    <ul>
+      <li>Gender-neutral Hebrew: plural, infinitive or noun forms, never the masculine imperative</li>
+      <li>An Israeli register: direct, a little dry, no filler</li>
+      <li>Russian that fits the English length, always in the polite form</li>
+      <li>Local formats: currency, 24-hour time, punctuation</li>
+      <li>A parity check for meaning and a length check for each surface</li>
+      <li>Rules that stay safe in right-to-left layouts</li>
+    </ul>
+    <p class="outcome">Every key now arrives with three strings ready for the localization tool, instead of a translation pass for each flow.</p>
+  </div>
+  <div class="block peach visual">
+    <p class="vlabel">Hebrew, before and after</p>
+    <article class="lang">
+      <p class="eyebrow">Hebrew</p>
+      <p class="old" lang="he" dir="rtl">עקוב בזמן אמת</p>
+      <p class="new" lang="he" dir="rtl">למעקב בזמן אמת</p>
+      <p class="gloss">“Track in real time”: a noun form replaces the masculine command, so the line speaks to every reader.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 07 RUSSIAN -->
+<section id="russian" class="frame split reverse">
+  <div class="block navy visual">
+    <p class="vlabel light">Russian, before and after</p>
+    <article class="lang dark">
+      <p class="eyebrow">Russian</p>
+      <p class="old" lang="ru">Мы не смогли оплатить вашу поездку</p>
+      <p class="new" lang="ru">Не удалось оплатить</p>
+      <p class="gloss">“Payment failed”: the pronouns go, the status leads, and the line fits the space.</p>
+    </article>
+    <div class="todo dark-todo"><b>To add:</b> a diagram of the compression matrix itself, once I know its dimensions.</div>
+  </div>
+  <div class="block white text">
+    <span class="num">07</span>
+    <h2>Governing a language I don’t speak</h2>
+    <p>Russian runs longer than English, and Gett’s surfaces don’t stretch. A literal Russian string breaks the layout, and a hand-shortened one depends on whoever happens to shorten it.</p>
+    <p>I designed a compression matrix that every Russian string passes through. I built it without speaking Russian.</p>
+    <div class="todo">
+      <b>To fill in:</b>
+      <ul>
+        <li>What the matrix checks or transforms (its dimensions)</li>
+        <li>How you built it without Russian: native-speaker corrections, length data, grammar patterns, or something else</li>
+        <li>What native speakers still check in their spot reviews</li>
+      </ul>
+    </div>
+    <p class="outcome">Native Russian speakers now spot-check Helix’s output instead of writing every string.</p>
+  </div>
+</section>
+
+<!-- 08 QUALITY -->
+<section id="quality" class="frame split">
+  <div class="block sage text">
+    <span class="num">08</span>
+    <h2>Tested like code, not judged by taste</h2>
+    <p>If a rule can’t fail a test, it’s an opinion. Every Helix rule is written so an evaluation can pass or fail it. The suite includes:</p>
+    <ul>
+      <li>Realistic requests across products, personas and languages</li>
+      <li>A written description of a good answer for each one</li>
+      <li>Checks that Helix loads when it should and stays quiet when it shouldn’t</li>
+      <li>Guardrails that block a release when they fail</li>
+      <li>A weekly re-run, plus a full run on every change</li>
+      <li>A rule for failures: fix the rule, not just the string</li>
+    </ul>
+    <p class="outcome">Feedback now cites a rule instead of “it doesn’t feel right,” and every new version has to prove it beats the last.</p>
+  </div>
+  <div class="block white visual numbers">
+    <div><strong>66</strong><span>Test cases</span></div>
+    <div><strong>458</strong><span>Expectations those cases check</span></div>
+    <div><strong>12</strong><span>Trigger checks</span></div>
+  </div>
+</section>
+
+<!-- 09 CHANGED -->
+<section id="changed" class="frame">
+  <div class="split inner">
+    <div class="block white text">
+      <span class="num">09</span>
+      <h2>What changed</h2>
+      <p>Helix now drafts every flow in Hebrew, English and Russian. My role moved from writing strings to governing the system that writes them. I review eval results, and native Russian speakers spot-check.</p>
+      <p>Strings rarely need edits, and in review, Helix’s version is often the one I keep. The standard that used to live in my head is now explicit, versioned and testable.</p>
+      <p class="todo"><b>To add:</b> an edit rate, meaning the share of Helix strings changed before shipping, from a recent sample. If there is no number, this line will say plainly that it hasn’t been measured.</p>
+      <p>Helix is also part of how Gett builds, not a tool on the side. Other tools call it instead of copying its rules:</p>
+      <ul>
+        <li>The PRD builder, so localization keys are generated as features are specified</li>
+        <li>A design-automation skill, so new screens arrive with finished copy</li>
+        <li>The new translation agent, which Helix powers in all three languages</li>
+      </ul>
+      <p class="outcome">Copy now enters at the PRD stage, while it’s still cheap to change, instead of being fixed after the design is built.</p>
+      <p class="todo"><b>Optional:</b> a short quote from a PM, designer or engineer who uses Helix.</p>
+    </div>
+    <div class="block cream visual">
+      <p class="vlabel">How the work changed</p>
+      <ol class="timeline">
+        <li><b>Before me</b><span>A localizer wrote the Hebrew after the English was done.</span></li>
+        <li><b>After I joined</b><span>I wrote every flow. A native speaker wrote the Russian. The rules lived in my head.</span></li>
+        <li class="now"><b>With Helix</b><span>Helix writes all three languages. I review the evals, and native speakers spot-check the Russian.</span></li>
+      </ol>
+      <div class="wired">
+        <p class="vlabel">Where Helix is wired in</p>
+        <p><b>PRD builder → keys</b><span>Keys generated with the copy as a feature is specified</span></p>
+        <p><b>Design → finished copy</b><span>New rider screens built with Helix copy from the start</span></p>
+        <p><b>Translation agent → three languages</b><span>Public transit service alerts drafted in Hebrew, English and Russian</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 NEXT -->
+<section id="next" class="frame split">
+  <div class="block orange text">
+    <span class="num dark">10</span>
+    <h2>What’s next</h2>
+    <p><b>Arabic.</b> Helix’s fourth language, with rules of its own.</p>
+    <p><b>Conversation design</b> for Gett’s customer service agent. The same model, rules and evals, applied to a dialogue instead of a screen.</p>
+    <p class="todo"><b>To confirm:</b> is “the same model, rules and evals” accurate for the agent work?</p>
+  </div>
+  <div class="block navy text">
+    <h2 class="h2-alt">What I learned</h2>
+    <p class="todo dark-todo"><b>To write together:</b> one honest lesson in your own words. What surprised you, or what you would do differently.</p>
+  </div>
+</section>
+
+<section class="closing frame">
+  <div class="block cream">
+    <h2>From one person’s judgment to a system anyone can use</h2>
+    <p>Helix turned a standard that lived in my head into a model, a set of rules and a test suite that every team at Gett writes from, in three languages.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Helix · a content design system by Michelle Gerling, Content Design, Gett · 2026</p>
+</footer>
+</body>
+</html>

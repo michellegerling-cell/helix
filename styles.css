@@ -212,7 +212,7 @@ h2{font:800 clamp(30px,3.4vw,48px)/1.06 var(--display);letter-spacing:-.01em;mar
 .attn .tiles rect{fill:#f6f1e7;stroke:#131a22;stroke-width:2}
 .attn .tiles text{font-weight:700;font-size:13px}
 .attn .tiles .t-tag{font-weight:500;font-size:13px;fill:#4a5360}
-.index ol{grid-template-columns:repeat(6,minmax(0,1fr))}
+.index ol{grid-template-columns:repeat(9,minmax(0,1fr))}
 @media (max-width:1000px){.index ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:480px){.index ol{grid-template-columns:1fr 1fr}}
 

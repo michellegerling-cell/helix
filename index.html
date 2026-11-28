@@ -34,7 +34,7 @@
   <div class="hero-main block orange">
     <span class="tag">Case study</span>
     <h1>I built Helix, the AI content system behind Gett’s product copy.</h1>
-    <p class="lede">Helix ships company-wide in Gett’s AI tooling. It generates localization keys from the PRD builder and powers the new translation agent, writing every string it touches in Hebrew, English and Russian.</p>
+    <p class="lede">Helix ships company-wide in Gett’s AI tooling. It generates localization keys from the PRD builder and localizes as it writes, so every string it touches ships in Hebrew, English and Russian.</p>
     <p class="lede-strong">Teams across Gett were drafting product copy with AI in three languages, with no string repository and no shared rules. The standard lived in one place: my head. I proposed a single content system, built it on my own, and still own it.</p>
   </div>
   <aside class="hero-meta block sage" aria-label="Project details">
@@ -244,7 +244,7 @@
   </div>
   <p class="caption block cream"><b>Simplified system view.</b> Internal names are removed.</p>
   <ol class="flow">
-    <li class="block orange"><b>01</b><h3>Request</h3><p>A PRD, a new screen or a translation task arrives from a connected tool</p></li>
+    <li class="block orange"><b>01</b><h3>Request</h3><p>A PRD, a new screen or a localization request arrives from a connected tool</p></li>
     <li class="block sage"><b>02</b><h3>Route</h3><p>CLAUDE.md is already in the window. A matching request loads SKILL.md, and its load table pulls only the references the task needs</p></li>
     <li class="block navy"><b>03</b><h3>Model</h3><p>The string is placed in the model: surface, persona, component, moment</p></li>
     <li class="block peach"><b>04</b><h3>Write</h3><p>Hebrew, English and Russian drafted together under one key</p></li>
@@ -392,11 +392,10 @@
       <p>Helix now drafts every flow in Hebrew, English and Russian. My role moved from writing strings to governing the system that writes them. I review eval results, and native Russian speakers spot-check.</p>
       <p>Strings rarely need edits, and in review, Helix’s version is often the one I keep. The standard that used to live in my head is now explicit, versioned and testable.</p>
       <p class="todo"><b>To add:</b> an edit rate, meaning the share of Helix strings changed before shipping, from a recent sample. If there is no number, this line will say plainly that it hasn’t been measured.</p>
-      <p>Helix is also part of how Gett builds, not a tool on the side. Other tools call it instead of copying its rules:</p>
+      <p>Helix is also part of how Gett builds, not a tool on the side. Other tools call it instead of copying its rules, and it localizes as it writes, so there is no separate translation step:</p>
       <ul>
         <li>The PRD builder, so localization keys are generated as features are specified</li>
         <li>A design-automation skill, so new screens arrive with finished copy</li>
-        <li>The new translation agent, which Helix powers in all three languages</li>
       </ul>
       <p class="outcome">Copy now enters at the PRD stage, while it’s still cheap to change, instead of being fixed after the design is built.</p>
       <p class="todo"><b>Optional:</b> a short quote from a PM, designer or engineer who uses Helix.</p>
@@ -412,7 +411,7 @@
         <p class="vlabel">Where Helix is wired in</p>
         <p><b>PRD builder → keys</b><span>Keys generated with the copy as a feature is specified</span></p>
         <p><b>Design → finished copy</b><span>New rider screens built with Helix copy from the start</span></p>
-        <p><b>Translation agent → three languages</b><span>Public transit service alerts drafted in Hebrew, English and Russian</span></p>
+        <p><b>Localization as it writes → three languages</b><span>Public transit service alerts drafted in Hebrew, English and Russian in one pass</span></p>
       </div>
     </div>
   </div>

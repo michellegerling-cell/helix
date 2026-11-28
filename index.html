@@ -172,8 +172,7 @@
   <div class="block white text">
     <span class="num">05</span>
     <h2>Designing for how a model reads</h2>
-    <p>A model doesn’t know Gett’s rules. It reads them fresh every time, and only what’s in the context window counts. CLAUDE.md is always loaded. SKILL.md loads when a request matches it. I wrote both.</p>
-    <p class="todo"><b>To confirm:</b> which rules sit in CLAUDE.md and which in SKILL.md?</p>
+    <p>A model doesn’t know Gett’s rules. It reads them fresh every time, and only what’s in the context window counts. I wrote two files. SKILL.md holds all the UX writing rules and loads when a request matches it. CLAUDE.md covers how Helix itself is authored, packaged and validated.</p>
     <ul>
       <li><b>Helix has to show up.</b> 12 checks test that it loads when it should and stays out when it shouldn’t.</li>
       <li><b>Rules are suggestions, not locks.</b> Nothing stops an exclamation mark on an error, so evals gate every release and uncertain strings get flagged for me.</li>
@@ -184,19 +183,18 @@
     <p class="vlabel light">What shapes the next word. Thicker lines pull harder. Weights are illustrative.</p>
     <svg class="attn" viewBox="-8 0 536 480" role="img" aria-labelledby="attn-t attn-d">
       <title id="attn-t">How the context window shapes each word</title>
-      <desc id="attn-d">Six parts of the context window, CLAUDE.md, SKILL.md, voice and tone, personas, the request and the draft so far, feed into the next word. The persona and the request have the heaviest lines.</desc>
+      <desc id="attn-d">Five parts of the context window, SKILL.md, voice and tone, personas, the request and the draft so far, feed into the next word. The persona and the request have the heaviest lines.</desc>
       <rect x="150" y="10" width="220" height="76" fill="#e8b9ab"/>
       <text x="260" y="44" text-anchor="middle" class="t-strong">Next word</text>
       <text x="260" y="70" text-anchor="middle" class="t-small">One piece at a time</text>
       <text x="272" y="114" class="t-light">↻ joins the draft, repeats</text>
       <g fill="none" stroke="#f3c9bd">
         <path d="M260 86 L260 300" stroke-width="5"/>
-        <path d="M260 300 L43 380" stroke-width="3" stroke-opacity="0.55"/>
-        <path d="M260 300 L129 380" stroke-width="2" stroke-opacity="0.45"/>
-        <path d="M260 300 L215 380" stroke-width="2.5" stroke-opacity="0.55"/>
-        <path d="M260 300 L301 380" stroke-width="8" stroke-opacity="1"/>
-        <path d="M260 300 L387 380" stroke-width="9" stroke-opacity="1"/>
-        <path d="M260 300 L473 380" stroke-width="4" stroke-opacity="0.75"/>
+        <path d="M260 300 L56 380" stroke-width="2.5" stroke-opacity="0.55"/>
+        <path d="M260 300 L158 380" stroke-width="2.5" stroke-opacity="0.55"/>
+        <path d="M260 300 L260 380" stroke-width="8" stroke-opacity="1"/>
+        <path d="M260 300 L362 380" stroke-width="9" stroke-opacity="1"/>
+        <path d="M260 300 L464 380" stroke-width="4" stroke-opacity="0.75"/>
       </g>
       <g class="layers">
         <rect x="20" y="136" width="480" height="32"/><text x="34" y="158">Model layers</text>
@@ -204,12 +202,11 @@
         <rect x="20" y="224" width="480" height="32"/>
       </g>
       <g class="tiles">
-        <rect x="2" y="380" width="82" height="64"/><text x="43" y="406" text-anchor="middle">CLAUDE.md</text><text x="43" y="428" text-anchor="middle" class="t-tag">always on</text>
-        <rect x="88" y="380" width="82" height="64"/><text x="129" y="406" text-anchor="middle">SKILL.md</text><text x="129" y="428" text-anchor="middle" class="t-tag">on match</text>
-        <rect x="174" y="380" width="82" height="64"/><text x="215" y="406" text-anchor="middle">Voice, tone</text><text x="215" y="428" text-anchor="middle" class="t-tag">on demand</text>
-        <rect x="260" y="380" width="82" height="64"/><text x="301" y="406" text-anchor="middle">Personas</text><text x="301" y="428" text-anchor="middle" class="t-tag">on demand</text>
-        <rect x="346" y="380" width="82" height="64"/><text x="387" y="406" text-anchor="middle">Request</text><text x="387" y="428" text-anchor="middle" class="t-tag">every time</text>
-        <rect x="432" y="380" width="82" height="64"/><text x="473" y="406" text-anchor="middle">Draft so far</text><text x="473" y="428" text-anchor="middle" class="t-tag">grows</text>
+        <rect x="8" y="380" width="96" height="64"/><text x="56" y="406" text-anchor="middle">SKILL.md</text><text x="56" y="428" text-anchor="middle" class="t-tag">on match</text>
+        <rect x="110" y="380" width="96" height="64"/><text x="158" y="406" text-anchor="middle">Voice, tone</text><text x="158" y="428" text-anchor="middle" class="t-tag">on demand</text>
+        <rect x="212" y="380" width="96" height="64"/><text x="260" y="406" text-anchor="middle">Personas</text><text x="260" y="428" text-anchor="middle" class="t-tag">on demand</text>
+        <rect x="314" y="380" width="96" height="64"/><text x="362" y="406" text-anchor="middle">Request</text><text x="362" y="428" text-anchor="middle" class="t-tag">every time</text>
+        <rect x="416" y="380" width="96" height="64"/><text x="464" y="406" text-anchor="middle">Draft so far</text><text x="464" y="428" text-anchor="middle" class="t-tag">grows</text>
       </g>
       <text x="260" y="472" text-anchor="middle" class="t-light">Context window: rules, persona, request and draft, all as text</text>
     </svg>
@@ -221,7 +218,7 @@
   <div class="block cream text">
     <span class="num">06</span>
     <h2>Written in three languages, not translated</h2>
-    <p>Hebrew gets gender-neutral forms and an Israeli register. Russian has to fit English-sized screens, so I built a compression matrix every Russian string goes through. I built it without speaking Russian.</p>
+    <p>Hebrew gets gender-neutral forms and an Israeli register. Russian typically runs 15–30% longer than English but has to fit the same screens, so I built a compression matrix every Russian string goes through. I built it without speaking Russian.</p>
     <p class="outcome">Every key arrives with three strings, ready for the localization tool.</p>
   </div>
   <div class="block peach visual">
